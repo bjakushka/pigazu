@@ -6,7 +6,7 @@ import android.util.Log
 import android.view.Gravity
 import android.widget.TextView
 
-/** The dark mode screen. For now it only shows the app name. */
+/** The dark mode screen: the panel is off while the screen is visible. */
 class PanelOffActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,6 +19,18 @@ class PanelOffActivity : Activity() {
                 gravity = Gravity.CENTER
             },
         )
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Log.i(TAG, "onStart")
+        PanelPower.off(contentResolver)
+    }
+
+    override fun onStop() {
+        Log.i(TAG, "onStop")
+        PanelPower.on(contentResolver)
+        super.onStop()
     }
 
     private companion object {
