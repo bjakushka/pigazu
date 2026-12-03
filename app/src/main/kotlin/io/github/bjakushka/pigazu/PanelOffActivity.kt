@@ -17,6 +17,8 @@ class PanelOffActivity : Activity() {
                 text = getString(R.string.app_name)
                 textSize = 48f
                 gravity = Gravity.CENTER
+                // Same as FLAG_KEEP_SCREEN_ON: keeps the screensaver away
+                keepScreenOn = true
             },
         )
     }
