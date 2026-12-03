@@ -4,6 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.util.Log
 import android.view.Gravity
+import android.view.KeyEvent
 import android.widget.TextView
 
 /** The dark mode screen: the panel is off while the screen is visible. */
@@ -33,6 +34,16 @@ class PanelOffActivity : Activity() {
         Log.i(TAG, "onStop")
         PanelPower.on(contentResolver)
         super.onStop()
+    }
+
+    /** Logs every key the screen receives; handling stays the default. */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        Log.i(
+            TAG,
+            "key ${KeyEvent.keyCodeToString(event.keyCode)} " +
+                "action=${event.action} repeat=${event.repeatCount}",
+        )
+        return super.dispatchKeyEvent(event)
     }
 
     private companion object {
