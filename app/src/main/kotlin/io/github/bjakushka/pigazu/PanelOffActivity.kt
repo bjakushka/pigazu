@@ -27,22 +27,38 @@ class PanelOffActivity : Activity() {
     override fun onStart() {
         super.onStart()
         Log.i(TAG, "onStart")
+        CommandDispatcher.screen = this
         PanelPower.off(contentResolver)
     }
 
     override fun onStop() {
         Log.i(TAG, "onStop")
+        CommandDispatcher.screen = null
         PanelPower.on(contentResolver)
         super.onStop()
     }
 
-    /** Logs every key the screen receives; handling stays the default. */
+    /**
+     * Logs every key the screen receives. Back becomes the leave command on
+     * release; its press is consumed too, so the release does not reach the
+     * launcher. Other keys keep the default handling.
+     */
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         Log.i(
             TAG,
             "key ${KeyEvent.keyCodeToString(event.keyCode)} " +
                 "action=${event.action} repeat=${event.repeatCount}",
         )
+        if (event.keyCode == KeyEvent.KEYCODE_BACK) {
+            if (event.action == KeyEvent.ACTION_UP) {
+                CommandDispatcher.dispatch(
+                    this,
+                    Command.LEAVE_DARK_MODE,
+                    CommandSource.REMOTE,
+                )
+            }
+            return true
+        }
         return super.dispatchKeyEvent(event)
     }
 
