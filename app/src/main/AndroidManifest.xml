@@ -15,6 +15,7 @@
     <application
         android:name=".PigazuApp"
         android:banner="@drawable/banner"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name">
 
         <activity

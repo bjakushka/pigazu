@@ -1,18 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder TV launcher banner: a crescent moon on a dark background. -->
+<!-- TV launcher banner: a dozing TV, its screen a dark panel. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="320dp"
     android:height="180dp"
     android:viewportWidth="320"
     android:viewportHeight="180">
 
+    <!-- Background -->
     <path
         android:fillColor="#FF1B2233"
         android:pathData="M0,0h320v180h-320z" />
+    <!-- Screen, 16:9, filled darker than the background -->
     <path
-        android:fillColor="#FFE8D9A8"
-        android:pathData="M110,90a50,50 0 1,0 100,0a50,50 0 1,0 -100,0" />
+        android:fillColor="#FF111622"
+        android:pathData="M98,44 H222 A10,10 0 0 1 232,54 V115 A10,10 0 0 1 222,125 H98 A10,10 0 0 1 88,115 V54 A10,10 0 0 1 98,44 Z" />
+    <!-- Screen outline and legs -->
     <path
-        android:fillColor="#FF1B2233"
-        android:pathData="M137,75a45,45 0 1,0 90,0a45,45 0 1,0 -90,0" />
+        android:pathData="M98,44 H222 A10,10 0 0 1 232,54 V115 A10,10 0 0 1 222,125 H98 A10,10 0 0 1 88,115 V54 A10,10 0 0 1 98,44 Z M124,125 L118,136 M196,125 L202,136"
+        android:strokeColor="#FFE8D9A8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="7" />
+    <!-- Closed eyes -->
+    <path
+        android:pathData="M125,84 q11,9 22,0 M173,84 q11,9 22,0"
+        android:strokeColor="#FFE8D9A8"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
 </vector>
