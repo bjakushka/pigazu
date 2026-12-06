@@ -39,6 +39,15 @@ class PanelOffActivity : Activity() {
     }
 
     /**
+     * Only logs that the user left the screen, by Home for example. The key
+     * is restored in `onStop`, which runs on every exit.
+     */
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        Log.i(TAG, "onUserLeaveHint")
+    }
+
+    /**
      * Logs every key the screen receives. Back becomes the leave command on
      * release; its press is consumed too, so the release does not reach the
      * launcher. Other keys keep the default handling.
