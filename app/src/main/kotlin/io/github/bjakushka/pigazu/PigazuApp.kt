@@ -14,6 +14,25 @@ class PigazuApp : Application() {
         super.onCreate()
         Log.i(TAG, "process start")
         PanelPower.on(contentResolver)
+        installCrashHandler()
+    }
+
+    /**
+     * On an uncaught exception in any thread, puts the panel back on before
+     * the process dies, then hands the exception to the previous handler,
+     * which kills the process as usual. The system logs the stack trace
+     * before this handler runs.
+     */
+    private fun installCrashHandler() {
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, e ->
+            Log.e(TAG, "uncaught exception in ${thread.name}: $e")
+            try {
+                PanelPower.on(contentResolver)
+            } finally {
+                previous?.uncaughtException(thread, e)
+            }
+        }
     }
 
     private companion object {
