@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TV launcher banner: a dozing TV, its screen a dark panel. -->
+<!-- TV launcher banner: a sleepy Zzz, each Z smaller and fainter. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="320dp"
     android:height="180dp"
@@ -10,21 +10,27 @@
     <path
         android:fillColor="#FF1B2233"
         android:pathData="M0,0h320v180h-320z" />
-    <!-- Screen, 16:9, filled darker than the background -->
+    <!-- Big Z -->
     <path
-        android:fillColor="#FF111622"
-        android:pathData="M98,44 H222 A10,10 0 0 1 232,54 V115 A10,10 0 0 1 222,125 H98 A10,10 0 0 1 88,115 V54 A10,10 0 0 1 98,44 Z" />
-    <!-- Screen outline and legs -->
-    <path
-        android:pathData="M98,44 H222 A10,10 0 0 1 232,54 V115 A10,10 0 0 1 222,125 H98 A10,10 0 0 1 88,115 V54 A10,10 0 0 1 98,44 Z M124,125 L118,136 M196,125 L202,136"
+        android:pathData="M96.2,91.7 H147.5 L96.2,143 H147.5"
         android:strokeColor="#FFE8D9A8"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:strokeWidth="7" />
-    <!-- Closed eyes -->
+        android:strokeWidth="12.3" />
+    <!-- Middle Z -->
     <path
-        android:pathData="M125,84 q11,9 22,0 M173,84 q11,9 22,0"
+        android:pathData="M159.9,59.9 H193.7 L159.9,93.8 H193.7"
+        android:strokeAlpha="0.75"
         android:strokeColor="#FFE8D9A8"
         android:strokeLineCap="round"
-        android:strokeWidth="4" />
+        android:strokeLineJoin="round"
+        android:strokeWidth="8.8" />
+    <!-- Small Z -->
+    <path
+        android:pathData="M204,34.2 H226.6 L204,56.8 H226.6"
+        android:strokeAlpha="0.5"
+        android:strokeColor="#FFE8D9A8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6.8" />
 </vector>
