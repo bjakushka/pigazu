@@ -1,6 +1,7 @@
 package io.github.bjakushka.pigazu
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.Gravity
@@ -28,6 +29,7 @@ class PanelOffActivity : Activity() {
         super.onStart()
         Log.i(TAG, "onStart")
         CommandDispatcher.screen = this
+        startService(Intent(this, PanelGuardService::class.java))
         PanelPower.off(contentResolver)
     }
 
@@ -35,6 +37,7 @@ class PanelOffActivity : Activity() {
         Log.i(TAG, "onStop")
         CommandDispatcher.screen = null
         PanelPower.on(contentResolver)
+        stopService(Intent(this, PanelGuardService::class.java))
         super.onStop()
     }
 
